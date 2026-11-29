@@ -1,0 +1,111 @@
+/* Game layout only. The canvas reads --hl-* so night and day both have a picture. */
+
+:root {
+  --hl-air: #07141b;
+  --hl-dirt: #a56b3c;
+  --hl-steel: #c5d4d8;
+  --hl-water: #1b6f95;
+  --hl-door: #ffe14a;
+  --hl-cursor: #00e5ff;
+  --hl-walk: #3dff9e;
+  --hl-fall: #7ee7ff;
+  --hl-block: #e6a817;
+  --hl-bridge: #d2b0ff;
+  --hl-tunnel: #ff8a3d;
+  --hl-dig: #e25a3a;
+  --hl-mine: #ff7ab0;
+  --hl-pop: #ff2a32;
+  --hl-home: #f4ffff;
+  --hl-splat: #6f8f98;
+}
+
+[data-resolved="light"] {
+  --hl-air: #d7e7eb;
+  --hl-dirt: #6a3b1c;
+  --hl-steel: #2c3c42;
+  --hl-water: #0b5f86;
+  --hl-door: #8a5a00;
+  --hl-cursor: #005e72;
+  --hl-walk: #0b6b3e;
+  --hl-fall: #0a6f86;
+  --hl-block: #6d4f00;
+  --hl-bridge: #5c3d86;
+  --hl-tunnel: #8a3d10;
+  --hl-dig: #7a2e16;
+  --hl-mine: #9e123c;
+  --hl-pop: #c2410c;
+  --hl-home: #04242b;
+  --hl-splat: #5a7078;
+}
+
+.hl-page {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+#view-play[hidden],
+#view-codes[hidden],
+.hl-page[hidden] { display: none; }
+
+.hl-stage,
+.hl-side {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.hl-stage { gap: 0.45rem; }
+
+@media (min-width: 52rem) {
+  #view-play {
+    grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.7fr);
+    align-items: start;
+  }
+  .hl-stage { grid-column: 1; grid-row: 1; }
+  .hl-side { grid-column: 2; grid-row: 1; }
+}
+
+.hl-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 180;
+  image-rendering: pixelated;
+  background: var(--hl-air);
+  border: 1px solid var(--line);
+}
+
+.hl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hl-bar button.pi-btn {
+  min-height: 2.75rem;
+  min-width: 4.75rem;
+  white-space: nowrap;
+}
+
+.hl-words { display: grid; gap: 0.55rem; }
+
+.hl-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  align-items: baseline;
+}
+
+.hl-word .pi-meta { margin: 0; }
+
+.hl-outcome {
+  min-height: 1.4em;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+button:focus {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}

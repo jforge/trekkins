@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#02070c">
+  <title>TREKKINS</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/pi.css">
+  <link rel="stylesheet" href="css/trekkins.css">
+</head>
+<body>
+  <div class="pi-wrap">
+    <header class="pi-hud">
+      <h1>TREKKINS</h1>
+      <p class="pi-link" id="link" data-state="up">LINK</p>
+      <p class="pi-meta" id="fact">CAVE <b id="cave-num">1</b> <b id="cave-name"></b></p>
+      <div class="pi-themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system">System</button>
+        <button type="button" data-theme-choice="dark">Night</button>
+        <button type="button" data-theme-choice="light">Day</button>
+      </div>
+    </header>
+
+    <main id="view-play" class="hl-page">
+      <div class="hl-stage">
+        <canvas class="hl-canvas" id="cave" width="320" height="180" aria-hidden="true"></canvas>
+        <p class="pi-meta" id="status"></p>
+        <p class="hl-outcome" id="outcome" aria-live="polite"></p>
+        <p class="pi-lead" id="hint"></p>
+      </div>
+      <div class="hl-side">
+        <section class="pi-panel">
+          <h2>JOBS</h2>
+          <p class="pi-meta">JOB <b id="job-name">Block</b></p>
+          <div class="hl-bar" role="group" aria-label="Jobs">
+            <button type="button" class="pi-btn pi-picked" data-job="block" data-label="Block" aria-pressed="true">Block 0</button>
+            <button type="button" class="pi-btn" data-job="bridge" data-label="Bridge" aria-pressed="false">Bridge 0</button>
+            <button type="button" class="pi-btn" data-job="tunnel" data-label="Tunnel" aria-pressed="false">Tunnel 0</button>
+            <button type="button" class="pi-btn" data-job="dig" data-label="Dig" aria-pressed="false">Dig 0</button>
+            <button type="button" class="pi-btn" data-job="glide" data-label="Glide" aria-pressed="false">Glide 0</button>
+            <button type="button" class="pi-btn" data-job="climb" data-label="Climb" aria-pressed="false">Climb 0</button>
+            <button type="button" class="pi-btn" data-job="mine" data-label="Mine" aria-pressed="false">Mine 0</button>
+            <button type="button" class="pi-btn" data-job="pop" data-label="Pop" aria-pressed="false">Pop 0</button>
+          </div>
+        </section>
+        <section class="pi-panel">
+          <h2>MOVE</h2>
+          <div class="hl-bar" role="group" aria-label="Cursor">
+            <button type="button" class="pi-btn" data-act="up">Up</button>
+            <button type="button" class="pi-btn" data-act="down">Down</button>
+            <button type="button" class="pi-btn" data-act="left">Left</button>
+            <button type="button" class="pi-btn" data-act="right">Right</button>
+            <button type="button" class="pi-btn pi-go" data-act="assign">Assign</button>
+          </div>
+        </section>
+        <section class="pi-panel">
+          <h2>CAVE</h2>
+          <div class="hl-bar">
+            <button type="button" class="pi-btn" data-act="pause" aria-pressed="false">Pause</button>
+            <button type="button" class="pi-btn" data-act="fast" aria-pressed="false">Fast</button>
+            <button type="button" class="pi-btn" data-act="rate-down">Release down</button>
+            <button type="button" class="pi-btn" data-act="rate-up">Release up</button>
+            <button type="button" class="pi-btn" data-act="restart">Restart</button>
+            <button type="button" class="pi-btn" data-act="nuke" data-kind="danger">Pop all</button>
+            <button type="button" class="pi-btn" id="mute" data-act="mute" aria-pressed="false">Mute</button>
+            <button type="button" class="pi-btn" id="prev" data-act="prev">Previous</button>
+            <button type="button" class="pi-btn" id="next" data-act="next">Next</button>
+            <button type="button" class="pi-btn" id="open-codes" data-act="codes">Codes</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="view-codes" class="hl-page" hidden>
+      <div class="hl-bar">
+        <button type="button" class="pi-btn" id="back" data-act="back">Back</button>
+      </div>
+      <p class="pi-meta">CAVE CODE <b id="code-now"></b></p>
+      <p class="pi-lead" id="code-buffer">—</p>
+      <p class="pi-meta" id="code-result"></p>
+      <div class="hl-bar" role="group" aria-label="Code pad">
+        <button type="button" class="pi-btn" data-letter="A">A</button>
+        <button type="button" class="pi-btn" data-letter="B">B</button>
+        <button type="button" class="pi-btn" data-letter="C">C</button>
+        <button type="button" class="pi-btn" data-letter="D">D</button>
+        <button type="button" class="pi-btn" data-letter="E">E</button>
+        <button type="button" class="pi-btn" data-letter="F">F</button>
+        <button type="button" class="pi-btn" data-letter="G">G</button>
+        <button type="button" class="pi-btn" data-letter="H">H</button>
+        <button type="button" class="pi-btn" data-letter="J">J</button>
+        <button type="button" class="pi-btn" data-letter="K">K</button>
+        <button type="button" class="pi-btn" data-letter="L">L</button>
+        <button type="button" class="pi-btn" data-letter="M">M</button>
+        <button type="button" class="pi-btn" data-letter="N">N</button>
+        <button type="button" class="pi-btn" data-letter="P">P</button>
+        <button type="button" class="pi-btn" data-letter="Q">Q</button>
+        <button type="button" class="pi-btn" data-letter="R">R</button>
+        <button type="button" class="pi-btn" data-act="code-clear">Clear</button>
+        <button type="button" class="pi-btn" data-act="code-enter">Enter</button>
+      </div>
+      <div class="hl-words">
+        <div class="hl-word">
+          <button type="button" class="pi-btn" data-word="STEPPAST">STEPPAST</button>
+          <p class="pi-meta">skip this cave</p>
+        </div>
+        <div class="hl-word">
+          <button type="button" class="pi-btn" data-word="ALLHOME">ALLHOME</button>
+          <p class="pi-meta">end this cave as a clear</p>
+        </div>
+        <div class="hl-word">
+          <button type="button" class="pi-btn" data-word="SOFTSTONE">SOFTSTONE</button>
+          <p class="pi-meta">add one charge of each job this cave already has</p>
+        </div>
+        <div class="hl-word">
+          <button type="button" class="pi-btn" data-word="OPENALL">OPENALL</button>
+          <p class="pi-meta">unlock every cave</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/view.js"></script>
+</body>
+</html>
